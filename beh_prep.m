@@ -1,5 +1,26 @@
-%% This script is for preprocessing the behavioral data (removing pen lifts; resample)
-% Input directory 
+% ========================================================================
+% This file is part of BIGEEG project
+% 
+% Free software: you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation, either version 3 of the License, or
+% (at your option) any later version.
+% 
+% This code is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+%  
+% Copyright (C) 2026 CNRS - Aix-Marseille Université
+%
+% ========================================================================
+% This software was developed by
+%       Yitong Zuo (Aix-Marseille Université)
+% ------------------------------------------------------------------------
+%
+% DESCRIPTION : 
+% Behavioral data: Reorganize; Remove lifts; Resample
+
 indir = 'C:\Users\yitong_z\Documents\BIGEEG\data\raw_data';
 d = dir(indir);
 isub = [d(:).isdir]; 

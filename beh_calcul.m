@@ -1,67 +1,47 @@
-%% This script is for calculating single parameters for behavioral data and rejecting erroneous trials
-INDIR = 'C:\Users\yitong_z\Documents\BIGEEG\data\beh_preprocess';
-mat_files = dir(fullfile(INDIR, '*.mat'));
-beh_names = {mat_files.name};
+% ========================================================================
+% This file is part of BIGEEG project
+% 
+% Free software: you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation, either version 3 of the License, or
+% (at your option) any later version.
+% 
+% This code is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+%  
+% Copyright (C) 2026 CNRS - Aix-Marseille Université
+%
+% ========================================================================
+% This software was developed by
+%       Yitong Zuo (Aix-Marseille Université)
+% ------------------------------------------------------------------------
+%
+% DESCRIPTION : 
+% Preprocessing of the behavioral data and parameter extraction
 
-for isubj = 1:length(beh_names)
+clear; clc;
 
-    path_subj = fullfile(INDIR,beh_names{isubj});
-    A = load(path_subj).beh_clean;
+indir  = 'C:\Users\yitong_z\Documents\BIGEEG\data\BIDS';
+outdir = 'C:\Users\yitong_z\Documents\BIGEEG\data\preprocessed';
+% if ~exist(outdir,'dir')
+%     mkdir(outdir);
+% end
 
-    for b = 1:length(A)
+subjects = dir(fullfile(indir, 'sub-*'));
+subjects = subjects([subjects.isdir]);
 
-        n_block = A{1,b};
+for subindx = 1:length(subjects)
 
-        for ti = 1:length(n_block)
+    subID = subjects(subindx).name;
+    fprintf('\nProcessing %s\n',subID);
 
-            current_trial = n_block{1,ti};
-
-            if size(current_trial,1) > 0
-
-                % frequency by fast Fourrier transform
-                y = double(current_trial.y);
-                y = y - mean(y);  % Remove the constant offset
-                N = numel(y);
-                
-                Y = fft(y);
-
-                % One-sided amplitude spectrum
-                amplitude = abs(Y(1:floor(N/2)+1)) / N;
-
-                if rem(N, 2) == 0
-                    amplitude(2:end-1) = 2 * amplitude(2:end-1);
-                else
-                    amplitude(2:end) = 2 * amplitude(2:end);
-                end
-                
-                % Corresponding frequencies
-                f = (0:floor(N/2))' * Fs / N;
-                
-                figure;
-                plot(f, amplitude);
-                xlabel('Frequency (Hz)');
-                ylabel('Amplitude');
-                xlim([0 10]);
-                grid on;
-
-
-
-            else
-
-            end
-
-
-        end
-
-
-    end
-
-
-
-
+    behDir = fullfile(indir,subID,'beh');
 
 
 end
+
 
 
 
